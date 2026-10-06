@@ -1,6 +1,6 @@
 # API y contratos compartidos — MVP 0.1
 
-Estado: contrato previsto, sin endpoints implementados.
+Estado: contratos Zod implementados; GET /api/health y GET /api/ready disponibles. Los endpoints de negocio de este documento siguen previstos, sin implementación.
 
 ## Convenciones públicas
 

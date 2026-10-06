@@ -4,7 +4,7 @@
 
 Probar que el conocimiento de una marca puede producir un director creativo coherente y una identidad visual propia. Cada empresa recibe un Pixel cuyo comportamiento y avatar proceden de su BrandDNA.
 
-## Inspección de partida
+## Inspección de partida — etapa 0
 
 Repositorio: `Jondelk/PixelIA1`, privado, rama `main`.
 
@@ -93,4 +93,4 @@ Decisiones iniciales: npm workspaces, propietario único, API HTTP, sesión con 
 
 Pendientes antes de integrar IA real: seleccionar proveedor/modelo, configurar credenciales y ajustar timeout/coste con una prueba real. El despliegue se decidirá después; el MVP debe funcionar primero en desarrollo local.
 
-El desglose por etapas está en [BACKLOG.md](BACKLOG.md). La siguiente etapa prevista es el monorepo base; solo debe empezar cuando el usuario la solicite.
+El desglose por etapas está en [BACKLOG.md](BACKLOG.md). La base técnica de la etapa 1 se construye por petición del usuario: web shell, API base y contratos, sin funciones de negocio. La ejecución local se documenta en [DEVELOPMENT.md](DEVELOPMENT.md) y los resultados en [VERIFICATION.md](VERIFICATION.md). Las siguientes etapas requieren una petición nueva.

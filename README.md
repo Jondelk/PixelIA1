@@ -1,32 +1,58 @@
 # Pixel
 
-Director Creativo asistido por IA para empresas. Cada empresa tiene su propio Pixel: conocimiento, personalidad, criterio creativo y un avatar 3D derivados de su ADN de marca.
+Director Creativo asistido por IA para empresas. Cada empresa tendrá su propio Pixel: identidad, criterio creativo y avatar derivados de su ADN de marca.
 
 ## Estado actual
 
-Etapa 0: contexto maestro y diseño del MVP 0.1. El repositorio todavía no contiene aplicaciones, paquetes ejecutables, dependencias ni pruebas. La arquitectura y los contratos descritos son el plan de implementación, no funcionalidades ya disponibles.
+Base técnica del MVP 0.1: monorepo npm con web, API y contratos compartidos. La interfaz presenta un shell oscuro responsive y pantallas vacías. La API implementa health/readiness, conexión MongoDB, CORS, logging y errores centralizados.
+
+Auth, CRUD de empresas, onboarding, análisis de IA, avatar 3D y chat son etapas posteriores. No hay datos de ejemplo ni funcionalidades simuladas.
+
+## Inicio rápido
+
+Requisitos: Node.js 22.12 o superior dentro de la rama 22, npm 10 y MongoDB 8 local o Docker Compose.
+
+```bash
+git clone https://github.com/Jondelk/PixelIA1.git
+cd PixelIA1
+cp .env.example .env
+npm ci
+npm run db:up
+npm run dev
+```
+
+Web: http://localhost:5173
+
+API: http://127.0.0.1:4000/api/health
+
+```json
+{"status":"ok","service":"pixel-api"}
+```
+
+Si ya tienes MongoDB, omite db:up y configura MONGODB_URI en .env.
+
+## Comandos
+
+| Comando | Resultado |
+| --- | --- |
+| npm run dev | Contracts watch, API y Vite juntos |
+| npm run dev:api | Compila contracts e inicia API |
+| npm run dev:web | Compila contracts e inicia web |
+| npm run typecheck | TypeScript de los tres workspaces y pruebas de navegador |
+| npm run lint | ESLint |
+| npm test | Tests de contratos y API |
+| npm run build | Compila contracts/API y genera web dist |
+| npm run test:smoke | Arranca builds, comprueba MongoDB y proxy; requiere build previo |
+| npm run test:e2e | Prueba shell en Chromium desktop/móvil; requiere MongoDB y navegador instalado |
+| npm run db:down | Detiene MongoDB sin borrar datos |
 
 ## Documentación
 
-- [CLAUDE.md](CLAUDE.md): reglas de trabajo y contexto maestro para colaboradores, incluidos Claude y Codex.
-- [MVP](docs/MVP.md): alcance, recorrido completo y criterios de aceptación.
-- [Arquitectura](docs/ARCHITECTURE.md): monorepo, responsabilidades, aislamiento y proveedor de IA.
-- [Entidades](docs/ENTITIES.md): datos, relaciones, restricciones e índices.
-- [API y contratos](docs/API.md): límites compartidos y endpoints previstos.
-- [Backlog](docs/BACKLOG.md): etapas, dependencias y validación.
-
-## Recorrido objetivo
-
-Registro/login → crear empresa → onboarding → análisis → BrandDNA → AvatarProfile → avatar 3D → chat contextual de esa empresa.
-
-## Stack previsto
-
-Web: React, Vite, TypeScript, Tailwind CSS, React Three Fiber y Drei.
-
-API: Node.js, Express, TypeScript, MongoDB, Mongoose y Zod.
-
-Monorepo con npm workspaces: `apps/web`, `apps/api`, `packages/contracts` y `docs`.
-
-## Desarrollo
-
-Los comandos de instalación, desarrollo y verificación se añadirán al crear el monorepo en la etapa 1. Por ahora no existen `npm run dev`, `typecheck`, `lint` ni `test`. No se necesitan credenciales para leer esta documentación.
+- [Reglas y contexto maestro](CLAUDE.md)
+- [MVP](docs/MVP.md)
+- [Arquitectura](docs/ARCHITECTURE.md)
+- [Entidades](docs/ENTITIES.md)
+- [API y contratos](docs/API.md)
+- [Backlog](docs/BACKLOG.md)
+- [Desarrollo local](docs/DEVELOPMENT.md)
+- [Verificación de esta etapa](docs/VERIFICATION.md)

@@ -1,6 +1,6 @@
 # Arquitectura de Pixel — MVP 0.1
 
-Estado: diseño previsto para implementación por etapas. Esta etapa solo publica documentación.
+Estado: base técnica implementada en la etapa 1; auth, dominio, avatar e IA permanecen como diseño previsto. Véase [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Decisiones iniciales
 
@@ -55,10 +55,10 @@ Este árbol describe archivos futuros. No se crean aplicaciones vacías en la et
 │           ├── modules/
 │           │   ├── auth/
 │           │   ├── companies/
-│           │   ├── brand/
-│           │   ├── avatar/
+│           │   ├── brand-dna/
+│           │   ├── avatars/
 │           │   ├── conversations/
-│           │   └── memory/
+│           │   └── creative-memory/
 │           └── services/ai/     # interfaz, adaptador y ensamblado de contexto
 ├── packages/
 │   └── contracts/
@@ -202,6 +202,6 @@ Variables de API: `PORT`, `MONGODB_URI`, `SESSION_SECRET`, `WEB_ORIGIN`, `AI_PRO
 
 Se definirán límites de entrada e historial en contracts y límites operativos en config. La API valida entorno al arrancar. El endpoint de readiness comprueba MongoDB sin revelar su URI; ausencia de clave de IA bloquea análisis/chat con error de configuración, no auth ni edición de onboarding.
 
-En etapa 1 se añadirán scripts raíz `dev`, `build`, `typecheck`, `lint` y `test`. Vitest y Supertest cubren reglas de dominio/API; el recorrido web/3D se verificará en navegador. No se exige una plataforma adicional de E2E para esta etapa documental.
+La etapa 1 añade scripts raíz `dev`, `build`, `typecheck`, `lint` y `test`. Vitest y Supertest cubren reglas de dominio/API; el recorrido web/3D se verificará en navegador. No se exige una plataforma adicional de E2E para esta etapa documental.
 
-No hay aplicaciones o comandos ejecutables en la etapa 0. Véase [BACKLOG.md](BACKLOG.md) para comprobaciones por etapa.
+La etapa 0 fue documental; la etapa 1 incorpora aplicaciones y comandos ejecutables. Los módulos de negocio y el servicio de IA aún no están implementados. Véase [BACKLOG.md](BACKLOG.md) para comprobaciones por etapa.

@@ -4,7 +4,7 @@
 
 Trabajar por etapas solicitadas. Este documento organiza el trabajo futuro; no autoriza avanzar automáticamente. Cada etapa empieza con inspección y propuesta de archivos, y termina con verificaciones y reporte de pendientes.
 
-Estados: etapa 0 documentada; etapas 1–7 pendientes. Cada etapa depende de las anteriores salvo trabajo documental independiente.
+Estados: etapa 0 documentada; etapa 1 implementada con verificación registrada en VERIFICATION.md; etapas 2–7 pendientes. Cada etapa depende de las anteriores salvo trabajo documental independiente.
 
 ## Etapa 0 — Contexto maestro y diseño
 
@@ -25,7 +25,7 @@ Verificación: revisar árbol, enlaces y contenido publicado. TypeScript, lint, 
 
 Crear npm workspaces con apps/web, apps/api y packages/contracts. Fijar versiones compatibles y generar lockfile; usar TypeScript estricto.
 
-Web: Vite React TS, Tailwind, R3F y Drei; pantalla base y manejo de error. API: Express TS, app/server separados, configuración y health/readiness. Añadir MongoDB/Mongoose y contratos Zod de las siete entidades/DTO sin implementar todavía el recorrido de negocio.
+Web: Vite React TS, Tailwind, R3F y Drei; pantalla base y manejo de error. API: Express TS, app/server separados, configuración y health/readiness. Añadir MongoDB/Mongoose y contratos Zod de las siete entidades/DTO sin implementar todavía el recorrido de negocio. La petición actual limita web al shell; React Three Fiber/Drei se instalarán al iniciar la etapa de avatar, evitando dependencias sin uso.
 
 Archivos previstos: manifests raíz/workspaces, tsconfig, eslint, .gitignore, .env.example, src de web/api/contracts y documentación de desarrollo.
 

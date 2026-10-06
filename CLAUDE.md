@@ -62,6 +62,8 @@ Al terminar cada etapa:
 
 ## Estado de esta etapa
 
-La etapa 0 define el producto y el diseño en Markdown. No implementa React, Express, Mongoose, Zod ni llamadas a IA. TypeScript, lint, tests y arranque de aplicaciones no están disponibles todavía.
+La etapa 0 dejó el diseño en Markdown. La etapa 1 añade la base técnica: npm workspaces, contracts Zod, API Express/MongoDB y shell React/Vite/Tailwind. Los scripts y la guía de desarrollo están en README.md y docs/DEVELOPMENT.md; la evidencia de comprobaciones está en docs/VERIFICATION.md.
+
+Todavía no se implementan auth, CRUD, onboarding, análisis de IA, avatar 3D ni chat. No avanzar a esos módulos sin la petición correspondiente.
 
 Las decisiones iniciales están descritas como propuestas de implementación del MVP, con proveedor/modelo de IA y despliegue pendientes de selección. Mantener la documentación alineada cuando se implementen.

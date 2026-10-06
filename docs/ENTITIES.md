@@ -1,6 +1,6 @@
 # Entidades de Pixel — MVP 0.1
 
-Estado: modelo formal propuesto. Los siguientes contratos todavía no son schemas Zod ni modelos Mongoose ejecutables.
+Estado: los contratos públicos y contenidos de estas entidades se implementan como schemas Zod en packages/contracts. Los modelos Mongoose de negocio siguen pendientes; esta etapa conecta MongoDB sin persistir entidades.
 
 ## Convenciones
 
