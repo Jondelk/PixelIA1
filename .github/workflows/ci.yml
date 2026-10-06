@@ -30,18 +30,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        id: install
-        run: |
-          if test -f package-lock.json; then
-            npm ci
-          else
-            npm install
-            echo 'bootstrap=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Export initial dependency lock for repository integration
-        if: steps.install.outputs.bootstrap == 'true'
-        run: |
-          node --input-type=module -e "import { readFileSync } from 'node:fs'; console.log('PIXEL_LOCKFILE_START'); console.log(readFileSync('package-lock.json', 'utf8')); console.log('PIXEL_LOCKFILE_END');"
+        run: npm ci
       - name: TypeScript
         run: npm run typecheck
       - name: ESLint
@@ -57,10 +46,7 @@ jobs:
       - name: Browser navigation and responsive shell
         run: npm run test:e2e
       - name: Dependency check
-        run: |
-          echo PIXEL_AUDIT_START
-          npm audit --json
-          echo PIXEL_AUDIT_END
+        run: npm audit
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

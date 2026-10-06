@@ -26,7 +26,7 @@
     "test:e2e": "playwright test",
     "test:smoke": "node scripts/smoke.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build",
-    "db:up": "docker compose up -d mongodb",
+    "db:up": "docker compose up -d --wait mongodb",
     "db:down": "docker compose stop mongodb"
   },
   "devDependencies": {

@@ -2,7 +2,7 @@
 
 ## Requisitos
 
-Node.js 22.12+ (rama 22), npm 10 y MongoDB 8. `.nvmrc` selecciona Node 22. Docker Compose es opcional; solo facilita levantar MongoDB.
+Node.js 22.12+ (rama 22), npm 10 y MongoDB 8. `.nvmrc` selecciona Node 22. Docker Compose v2 es opcional; facilita levantar MongoDB.
 
 ## Instalación
 
@@ -18,6 +18,8 @@ npm run dev
 En PowerShell, copia el entorno con `Copy-Item .env.example .env`.
 
 Si usas MongoDB ya instalado o Atlas, configura MONGODB_URI y omite db:up. Nunca subas .env ni la URI con credenciales.
+
+db:up espera a que el healthcheck de MongoDB confirme que la base de datos está lista antes de retornar.
 
 El comando dev compila primero contracts y después ejecuta contracts watch, API y Vite. Ctrl+C detiene los procesos de desarrollo. MongoDB de Docker permanece disponible hasta ejecutar db:down.
 

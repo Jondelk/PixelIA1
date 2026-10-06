@@ -10,7 +10,7 @@ Auth, CRUD de empresas, onboarding, análisis de IA, avatar 3D y chat son etapas
 
 ## Inicio rápido
 
-Requisitos: Node.js 22.12 o superior dentro de la rama 22, npm 10 y MongoDB 8 local o Docker Compose.
+Requisitos: Node.js 22.12 o superior dentro de la rama 22, npm 10 y MongoDB 8 local o Docker Compose v2.
 
 ```bash
 git clone https://github.com/Jondelk/PixelIA1.git
